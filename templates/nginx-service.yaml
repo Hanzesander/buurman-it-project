@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+spec:
+  # We gebruiken NodePort zoals gevraagd
+  type: NodePort 
+  selector:
+    # Deze 'selector' is cruciaal.
+    # Het vertelt de service om verkeer te sturen naar
+    # alle pods met het label 'app: nginx'
+    app: nginx   
+  ports:
+    - protocol: TCP
+      port: 80       # De poort binnen het cluster (de "interne" poort van de service)
+      targetPort: 80   # De poort op de NGINX-pods (waar de container luistert)
+      # nodePort: 30080 # We laten deze weg, zodat Kubernetes zelf een poort kiest

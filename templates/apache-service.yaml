@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: apache-service # NGINX zal deze naam gebruiken
+spec:
+  type: ClusterIP 
+  selector:
+    app: apache # Vangt de pods van de apache-deployment
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
